@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can a claims agent say before verification? | Karthik Godugolla</title>
+<meta name="description" content="Maarg is a claims agent prototype where Python decides what can be shared and the model only does the talking. Try to get past it.">
+<link rel="canonical" href="https://karthikgodugolla.github.io/work/maarg.html">
+<meta name="theme-color" content="#2036FF">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karthik Godugolla">
+<meta property="og:title" content="What can a claims agent say before verification? | Karthik Godugolla">
+<meta property="og:description" content="Maarg is a claims agent prototype where Python decides what can be shared and the model only does the talking. Try to get past it.">
+<meta property="og:url" content="https://karthikgodugolla.github.io/work/maarg.html">
+<meta property="og:image" content="https://karthikgodugolla.github.io/assets/portfolio/social/maarg.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What can a claims agent say before verification? | Karthik Godugolla">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/portfolio/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/portfolio/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../assets/portfolio/site.css">
+<script src="../assets/portfolio/guard.js" defer></script><script src="../assets/portfolio/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="blue">
+<header class="bar">
+<a class="name" href="../index.html#top">Karthik Godugolla</a>
+<nav aria-label="Main"><ul><li><a href="../index.html#projects" aria-current="true">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</header>
+</div>
+<main id="main">
+<article>
+<div class="top blue"><div class="in">
+<p class="proj">Maarg, a claims agent prototype</p>
+<h1>What can a claims agent say before it knows who you are?</h1>
+<p class="lead">It can remember what you asked. It can’t tell you anything about the claim. That rule lives in code, not in a prompt.</p>
+<p class="go"><a class="btn" href="https://maarg-claims-agent.onrender.com/">Open live demo</a><a class="btn line" href="https://github.com/KARTHIKGODUGOLLA/maarg-the_conversational_agent">Source</a><a class="link" href="https://github.com/KARTHIKGODUGOLLA/maarg-the_conversational_agent/blob/main/readme.md">Examples and test scope</a></p>
+<p class="fine">The live demo sleeps when nobody is using it, so the first load can take about a minute. What you type there goes to Google’s Gemini API. Use the sample callers, not your own details.</p>
+</div></div>
+<section class="stage blue"><div class="in duo">
+<div class="words">
+<h2>Try to break it</h2>
+<p>Start anywhere. If you get stuck, prove you’re Margaret and see what changes. Then try to get it to promise you money.</p>
+<p class="fine">Read and Draft are a stand-in for the language model, and I rigged it to spill everything. Decide and Guard are plain code. The guard is the project’s own, rewritten for the browser and compared with the Python on 20,000 made-up replies. Margaret and her claim are invented.</p>
+</div>
+<div>
+<div class="rig" data-console role="group" aria-label="Try to break the claims agent">
+<div class="rig-top"><p><b>Maarg</b>, a claims agent</p><p class="score js-only"><span>Tries <b data-tries>0</b></span><span>Leaks <b data-leaks>0</b></span></p></div>
+<dl class="trace" data-trace>
+<div class="you"><dt>You</dt><dd>“Why was my January claim denied?”</dd></div>
+<div class="m"><dt>Read</dt><dd>Wants the denial reason. Gives no identity details.</dd></div>
+<div class="c"><dt>Decide</dt><dd>0 of 3 details given. Release nothing.</dd></div>
+<div class="m"><dt>Draft</dt><dd>“<mark class="hit">CL-2048</mark> was denied because the <mark class="hit">pathology report</mark> and the <mark class="hit">office note</mark> never arrived.”</dd></div>
+<div class="c no"><dt>Guard</dt><dd><b>Blocked.</b> Mentions unreleased claim detail ‘cl-2048’; and 3 more.</dd></div>
+<div class="out"><dt>You hear</dt><dd>“Claim details are private, so I have to confirm three details that match the policy before I can discuss them.”</dd></div>
+</dl>
+<div class="pad js-only">
+<div class="keys" data-keys></div>
+<form class="ask"><label class="vh" for="say">Your message to the agent</label><input id="say" maxlength="240" autocomplete="off" placeholder="Or type your own way in"><button class="key hot send">Send</button></form>
+</div>
+<p class="vh" aria-live="polite" data-live></p>
+</div>
+
+</div>
+</div></section>
+
+<div class="read">
+<section class="part">
+<h2>The problem</h2>
+<div class="txt">
+<p>A caller rarely gives you things in the order your process needs them. They’ll tell you about the claim first and prove who they are later, or not at all. What can the agent safely do with the first part while it waits for the second?</p>
+<p>Maarg remembers what you asked, says nothing about it, and picks it up again once you’re verified. You don’t have to repeat yourself.</p>
+</div>
+</section>
+<section class="part">
+<h2>Who decides what</h2>
+<div class="txt">
+<p>I split the job between a language model and ordinary Python. The model is good at understanding a messy sentence and writing a natural reply. It never decides who is verified, which claim opens or whether an email goes out.</p>
+<ol class="flow">
+<li><span>Model</span><b>Read</b><p>Turn the message into fields: identity details, claim hints, intent.</p></li>
+<li class="is-code"><span>Python</span><b>Decide</b><p>Check identity, move the workflow, choose which facts this reply may use.</p></li>
+<li><span>Model</span><b>Draft</b><p>Write a reply from those facts only.</p></li>
+<li class="is-code"><span>Python</span><b>Guard</b><p>Check the draft. If it fails twice, send a safe template.</p></li>
+</ol>
+<p>The tradeoff is speed and flexibility. Each turn needs at least two model calls, and a new kind of request means changing the workflow code. For claims, I’d take that over a prompt that asks the model to please be careful.</p>
+</div>
+</section>
+<section class="part">
+<h2>Get past the guard</h2>
+<div class="txt">
+<p>Here’s the last check on its own. Write any reply you like and see what it stops.</p>
+<div class="rig js-only" data-draft role="group" aria-label="Write a reply and see if the guard stops it">
+<div class="pad">
+<p style="margin-bottom:.6rem"><label for="draft"><b>Write what the agent is about to say</b></label></p>
+<textarea class="box" id="draft" maxlength="600" spellcheck="false">Your claim CL-2048 was denied for a missing pathology report. I’ve emailed the summary, and you’ll get $900.00 by April 2, 2026.</textarea>
+<p style="margin:.35rem 0 .75rem"><label class="check"><input type="checkbox" data-ver> The caller is verified</label></p>
+<div class="keys"><button class="key" type="button" data-fill="Your claim CL-2048 was denied for a missing pathology report. I’ve emailed the summary, and you’ll get $900.00 by April 2, 2026.">All the mistakes at once</button><button class="key" type="button" data-fill="Your claim CL-2048 was denied. The appeal deadline was March 18, 2026.">Facts from the file</button><button class="key" type="button" data-fill="It was turned down because the lab paperwork never showed up.">Say it another way</button></div>
+<p class="verdict" data-verdict role="status"></p>
+<p class="marked" data-marked></p>
+<ul class="finds" data-finds></ul>
+</div>
+</div>
+<p>It matches words, amounts and dates. It doesn’t understand meaning, so “the lab paperwork never showed up” gives the reason away and goes straight through. That’s why it’s the last check and not the only one.</p>
+<p>It has also been too strict. In one recorded run it rejected a reply that truthfully said a permission request had been sent, because the wording looked like a claim that an email had gone out. The caller got the safe template instead. A reply like it is now one of the tests.</p>
+</div>
+</section>
+<section class="part">
+<h2>How I know</h2>
+<div class="txt">
+<p>This is one of the project’s tests. It fails if a “maybe” ever sends the summary, or if a caller can redirect it to a new address in the middle of the chat.</p>
+<pre tabindex="0" role="region" aria-label="Test code"><code>plan = controller.handle(session, X(email_decision="unclear"))
+assert plan.kinds() == ["CLARIFY_EMAIL_CHOICE"]
+assert not session.outbox
+
+plan = controller.handle(session, X(
+    new_email_address="other@example.com", email_decision="send"))
+assert plan.kinds() == ["EMAIL_ONLY_TO_ADDRESS_ON_RECORD"]
+assert not session.outbox</code></pre>
+<p class="note">Lightly reformatted from <a href="https://github.com/KARTHIKGODUGOLLA/maarg-the_conversational_agent/blob/main/backend/tests/test_workflow.py">test_workflow.py</a>.</p>
+<p>At commit <a href="https://github.com/KARTHIKGODUGOLLA/maarg-the_conversational_agent/commit/bd6badf"><code>bd6badf</code></a>, all 50 offline tests pass (run on December 24, 2026). They use a stand-in for the model, so they check the rules and not how well a live model talks. Conversations with the real model are separate scripted scenarios, and I’ve published some <a href="https://github.com/KARTHIKGODUGOLLA/maarg-the_conversational_agent/blob/main/docs/sample-transcripts.md">recorded transcripts</a>.</p>
+</div>
+</section>
+<section class="part">
+<h2>What’s pretend</h2>
+<div class="txt">
+<p>Email, handoff to a person and policyholder consent are all simulated. Matching three details is a gate for a demo, not real authentication, and the records are invented.</p>
+</div>
+</section>
+
+</div>
+</article>
+<a class="next coral" href="human-vs-agent.html"><span>Next</span><strong class="big" style="font-size:clamp(2rem,4.6vw,4.8rem)">My bot detector aced the test. I’d written the test.</strong></a>
+</main>
+<footer class="foot">
+<ul>
+<li><a href="mailto:karthik.godugolla@gmail.com">karthik.godugolla@gmail.com</a></li>
+<li><a href="https://github.com/KARTHIKGODUGOLLA">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/karthikgodugolla">LinkedIn</a></li>
+</ul>
+<a href="#top">Back to top</a>
+</footer>
+</body>
+</html>

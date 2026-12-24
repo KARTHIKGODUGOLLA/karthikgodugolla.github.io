@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a classifier learned the generator | Karthik Godugolla</title>
+<meta name="description" content="A cursor classifier looked excellent until it met automation I hadn’t written. Race your cursor against two scripts and see what it had really learned.">
+<link rel="canonical" href="https://karthikgodugolla.github.io/work/human-vs-agent.html">
+<meta name="theme-color" content="#FF6173">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karthik Godugolla">
+<meta property="og:title" content="When a classifier learned the generator | Karthik Godugolla">
+<meta property="og:description" content="A cursor classifier looked excellent until it met automation I hadn’t written. Race your cursor against two scripts and see what it had really learned.">
+<meta property="og:url" content="https://karthikgodugolla.github.io/work/human-vs-agent.html">
+<meta property="og:image" content="https://karthikgodugolla.github.io/assets/portfolio/social/human-vs-agent.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="When a classifier learned the generator | Karthik Godugolla">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/portfolio/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/portfolio/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../assets/portfolio/site.css">
+<script src="../assets/portfolio/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="coral">
+<header class="bar">
+<a class="name" href="../index.html#top">Karthik Godugolla</a>
+<nav aria-label="Main"><ul><li><a href="../index.html#projects" aria-current="true">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</header>
+</div>
+<main id="main">
+<article>
+<div class="top coral"><div class="in">
+<p class="proj">Human vs Agent, a cursor movement experiment</p>
+<h1>My bot detector aced the test. I’d written the test.</h1>
+<p class="lead">My best score came from a mistake. The classifier wasn’t spotting automation. It was spotting my automation.</p>
+<p class="go"><a class="btn" href="https://github.com/KARTHIKGODUGOLLA/HumanvsAgent">Browser prototype</a><a class="link" href="https://github.com/KARTHIKGODUGOLLA/HumanvsAgent/blob/main/MODEL.md">Model notes</a></p>
+</div></div>
+<section class="stage coral"><div class="in duo">
+<div class="words">
+<h2>Race it</h2>
+<p>Click the button a few times yourself. Then send the two scripts. The textbook one is written to the same formula my training script followed. The stranger’s eases in, corrects itself at the end and has an uneven clock.</p>
+<p class="fine">A longer bar means more human, and the yellow line is the cut-off. This is the project’s exported model, unchanged, running on your device. Nothing is saved or sent. It learned from mouse movement, so a finger may confuse it. I wrote both scripts for this page.</p>
+</div>
+<div>
+<div class="rig" data-lab role="group" aria-label="Cursor lab">
+<p class="pad nojs">With scripts turned on, this runs the real model on your own cursor and on two scripted ones.</p>
+<div class="js-only">
+<div class="field"><canvas aria-hidden="true"></canvas><button class="target" type="button">Click me</button><button class="grip" type="button" tabindex="-1" aria-hidden="true"></button><p class="hint">Click the button. The model scores how you got there.</p></div>
+<div class="runs"><div data-run="you"><p>You</p><p class="v">Not yet</p><div class="meter" aria-hidden="true"><i></i></div><p class="t">No tries</p></div><div data-run="mine"><p>Textbook script</p><p class="v">Not yet</p><div class="meter" aria-hidden="true"><i></i></div><p class="t">No tries</p></div><div data-run="other"><p>Stranger’s script</p><p class="v">Not yet</p><div class="meter" aria-hidden="true"><i></i></div><p class="t">No tries</p></div></div>
+<div class="pad keys"><button class="key hot" type="button" data-go="mine">Send the textbook script</button><button class="key hot" type="button" data-go="other">Send a stranger’s script</button></div>
+</div>
+<p class="vh" aria-live="polite" data-live></p>
+</div>
+
+</div>
+</div></section>
+
+<div class="read">
+<section class="part">
+<h2>What happened</h2>
+<div class="txt">
+<p>I trained a classifier to tell a person’s cursor movement from a program’s. The human examples were recorded from people. The program examples came from a generator I wrote.</p>
+<p>It separated the two almost perfectly. But I’d written half of the test myself. The harder question was whether it would still work on automation I didn’t write.</p>
+<p>So I tried it on an existing cursor library that had nothing to do with my project. It did much worse, and most attempts got through.</p>
+</div>
+</section>
+<section class="part">
+<h2>What it had learned</h2>
+<div class="txt">
+<p>One input measured how a hand slows down through a curve. People vary a lot. My generator followed the textbook formula every time, so its value barely moved.</p>
+<figure>
+<div class="spread" role="img" aria-label="Sketch. People cover a wide range of values for this feature. My generator sits at a single narrow point.">
+<p aria-hidden="true">People</p><div aria-hidden="true"><i style="left:14%;width:68%"></i></div>
+<p aria-hidden="true">My generator</p><div aria-hidden="true"><i class="dot" style="left:73%;width:1.6%"></i></div>
+</div>
+<figcaption>A sketch of the idea, not plotted from data.</figcaption>
+</figure>
+<p>That one value gave the answer away. The classifier had learned how my examples were made, and it only looked like it had learned how people move.</p>
+</div>
+</section>
+<section class="part">
+<h2>Two tests, two questions</h2>
+<div class="txt">
+<div class="tw" tabindex="0" role="region" aria-label="Comparison of the two tests"><table>
+<thead><tr><th scope="col">Test</th><th scope="col">What it asks</th><th scope="col">What it can’t tell you</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hold out people</th><td>Does it work for someone it has never seen?</td><td>Whether it works on a new kind of automation</td></tr>
+<tr><th scope="row">Switch the generator</th><td>Does it work on automation built by somebody else?</td><td>Whether it works for new people</td></tr>
+</tbody></table></div>
+<p>Passing the first test says nothing about the second.</p>
+</div>
+</section>
+<section class="part">
+<h2>What’s done, and what isn’t</h2>
+<div class="txt">
+<p><b>Done:</b> the split by person, the independent test, the diagnosis, and a browser version that runs the model on your own machine.</p>
+<p><b>Still to do:</b> train on more varied automation and test again on a source I haven’t touched. Until then, I wouldn’t make a detection claim. I’ve left the scores out until the original evaluation report can be published with them.</p>
+<p>The <a href="https://github.com/KARTHIKGODUGOLLA/HumanvsAgent">browser prototype</a> is public. It includes the exported model but not the training data or notebook, so you can’t rerun the original study from it. <a href="https://github.com/KARTHIKGODUGOLLA/HumanvsAgent/blob/main/MODEL.md">MODEL.md</a> says what is and isn’t documented.</p>
+</div>
+</section>
+<section class="part">
+<h2>Where it breaks</h2>
+<div class="txt">
+<p>Cursor movement can’t prove who someone is or that they agreed to anything. Real people can be rejected, automation can pass, and anyone who controls the page can change the checks. It also leaves out people who use a keyboard or a touchscreen.</p>
+</div>
+</section>
+
+</div>
+</article>
+<a class="next yellow" href="mbta.html"><span>Next</span><strong class="big" style="font-size:clamp(2rem,4.6vw,4.8rem)">One stuck bus can wreck the whole score.</strong></a>
+</main>
+<footer class="foot">
+<ul>
+<li><a href="mailto:karthik.godugolla@gmail.com">karthik.godugolla@gmail.com</a></li>
+<li><a href="https://github.com/KARTHIKGODUGOLLA">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/karthikgodugolla">LinkedIn</a></li>
+</ul>
+<a href="#top">Back to top</a>
+</footer>
+</body>
+</html>

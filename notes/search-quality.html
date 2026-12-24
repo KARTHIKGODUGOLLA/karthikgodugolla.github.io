@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The right document can still give the wrong answer | Karthik Godugolla</title>
+<meta name="description" content="A short engineering note on search quality, using an invented library policy. Why a correct citation does not make an answer correct.">
+<link rel="canonical" href="https://karthikgodugolla.github.io/notes/search-quality.html">
+<meta name="theme-color" content="#C8BDFF">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karthik Godugolla">
+<meta property="og:title" content="The right document can still give the wrong answer | Karthik Godugolla">
+<meta property="og:description" content="A short engineering note on search quality, using an invented library policy. Why a correct citation does not make an answer correct.">
+<meta property="og:url" content="https://karthikgodugolla.github.io/notes/search-quality.html">
+<meta property="og:image" content="https://karthikgodugolla.github.io/assets/portfolio/social/search-quality.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The right document can still give the wrong answer | Karthik Godugolla">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/portfolio/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/portfolio/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../assets/portfolio/site.css">
+<script src="../assets/portfolio/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="lilac">
+<header class="bar">
+<a class="name" href="../index.html#top">Karthik Godugolla</a>
+<nav aria-label="Main"><ul><li><a href="../index.html#projects">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#experience" aria-current="true">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</header>
+</div>
+<main id="main">
+<article>
+<div class="top lilac"><div class="in">
+<p class="proj">A short note on search quality</p>
+<h1>Right document, wrong answer.</h1>
+<p class="lead">A citation tells you where to look. It doesn’t tell you the answer is there.</p>
+
+</div></div>
+<section class="stage lilac"><div class="in duo">
+<div class="words">
+<h2>Same source, two answers</h2>
+<p>Both answers point to the correct document. Only one of them is true to it.</p>
+<p class="fine">The library and its policy are invented.</p>
+</div>
+<div>
+<div class="rig" data-pick role="group" aria-label="Two ways to answer from the same source">
+<div class="pad">
+<p class="quote">“The Elm Street Library <mark>opens at 9 a.m.</mark> on weekdays.”</p>
+<p class="ans" style="margin-bottom:1rem">A visitor asks, <b>“When does it close?”</b></p>
+<div class="seg js-only"><button class="key" type="button" data-show="c-a" aria-pressed="true">Just cite a source</button><button class="key" type="button" data-show="c-b" aria-pressed="false">Check the source says so</button></div>
+<div class="stack ans">
+<div id="c-a"><p class="quote">“It closes at 5 p.m.”</p><p class="lose" style="margin-top:.5rem"><b>Right document. Invented answer.</b></p></div>
+<div id="c-b" data-off><p class="quote">“It opens at 9 a.m. The policy doesn’t give a closing time.”</p><p class="win" style="margin-top:.5rem"><b>Right document. Honest answer.</b></p></div>
+</div>
+<p class="vh" aria-live="polite" data-live></p>
+</div>
+</div>
+
+</div>
+</div></section>
+
+<div class="read">
+<section class="part">
+<h2>Two checks, not one</h2>
+<div class="txt">
+<p>Finding the source and supporting the answer need separate checks, and “I can’t tell” has to be an answer the system is allowed to give.</p>
+</div>
+</section>
+<section class="part">
+<h2>Testing for it</h2>
+<div class="txt">
+<p>A test for this has two halves. The answer must not contain a closing time, and it must admit that the policy doesn’t say.</p>
+<pre tabindex="0" role="region" aria-label="Example test"><code>def test_does_not_invent_a_closing_time():
+    policy = "The Elm Street Library opens at 9 a.m. on weekdays."
+    answer = ask("When does the library close?", source=policy)
+
+    assert answer.cites(policy)
+    assert not answer.states_a_time_missing_from(policy)
+    assert answer.says_it_cannot_tell</code></pre>
+<p class="note">Written for this page to show the idea. It isn’t code from work.</p>
+<p>The cost is that a careful system says “I can’t tell” more often, and sometimes when it could have answered. That’s why you also need questions the source does answer, so you notice if it gets too shy.</p>
+</div>
+</section>
+<section class="part">
+<h2>Where this comes from</h2>
+<div class="txt">
+<p>At Fresenius Medical Care, I worked on a search tool that could find the right document and still get the answer wrong. I built checks for whether the source supported the answer, and for when the system should say it couldn’t tell.</p>
+<p>The library stands in for that work. Nothing on this page describes Fresenius documents, systems or results.</p>
+</div>
+</section>
+
+</div>
+</article>
+<a class="next blue" href="sql-count.html"><span>Next</span><strong class="big" style="font-size:clamp(2rem,4.6vw,4.8rem)">Don’t ask a language model to count.</strong></a>
+</main>
+<footer class="foot">
+<ul>
+<li><a href="mailto:karthik.godugolla@gmail.com">karthik.godugolla@gmail.com</a></li>
+<li><a href="https://github.com/KARTHIKGODUGOLLA">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/karthikgodugolla">LinkedIn</a></li>
+</ul>
+<a href="#top">Back to top</a>
+</footer>
+</body>
+</html>

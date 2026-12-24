@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can synthetic training data improve mouse-based authentication? | Karthik Godugolla</title>
+<meta name="description" content="An RIT preprint on training mouse-based authentication with synthetic data: how we tested it, what improved, and where the gains stop.">
+<link rel="canonical" href="https://karthikgodugolla.github.io/research/synthetic-mouse-data.html">
+<meta name="theme-color" content="#35E2AE">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karthik Godugolla">
+<meta property="og:title" content="Can synthetic training data improve mouse-based authentication? | Karthik Godugolla">
+<meta property="og:description" content="An RIT preprint on training mouse-based authentication with synthetic data: how we tested it, what improved, and where the gains stop.">
+<meta property="og:url" content="https://karthikgodugolla.github.io/research/synthetic-mouse-data.html">
+<meta property="og:image" content="https://karthikgodugolla.github.io/assets/portfolio/social/research.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Can synthetic training data improve mouse-based authentication? | Karthik Godugolla">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/portfolio/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/portfolio/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../assets/portfolio/site.css">
+<script src="../assets/portfolio/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mint">
+<header class="bar">
+<a class="name" href="../index.html#top">Karthik Godugolla</a>
+<nav aria-label="Main"><ul><li><a href="../index.html#projects">Work</a></li><li><a href="../index.html#research" aria-current="true">Research</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</header>
+</div>
+<main id="main">
+<article>
+<div class="top mint"><div class="in">
+<p class="proj">RIT research, preprint</p>
+<h1>Synthetic data helped 13 of 14 people. A little.</h1>
+<p class="lead">We made up mouse movement to train a login system, then scored it only on the real thing.</p>
+<p class="go"><a class="btn" href="https://doi.org/10.5281/zenodo.22679677">Read the preprint</a></p>
+<p class="fine">“Scaling Synthetic Training Data for Mouse-Dynamics Authentication” by Karthik Godugolla, Charles Devlen and Daqing Hou, Rochester Institute of Technology. It hasn’t been peer reviewed.</p>
+</div></div>
+<section class="stage mint"><div class="in duo">
+<div class="words">
+<h2>Turn it up</h2>
+<p>Slide from no synthetic data to five made-up examples for every real one. Each bar is one of the 14 people. Most of the gain arrives by 1 to 3. After that, the generator mostly repeats kinds of movement it already knew how to make.</p>
+<p class="fine">From Table II of <a href="https://doi.org/10.5281/zenodo.22679677">version 1 of the preprint</a>, September 2026. The error rate is equal error rate, where lower is better: the point where wrongly accepting an impostor and wrongly rejecting the real person are equally likely. Bars show how many people improved, not which ones.</p>
+</div>
+<div>
+<div class="rig" data-dose role="group" aria-label="Results by amount of synthetic data">
+<p class="pad nojs">At one real example to five synthetic ones, 13 of 14 people improved and the average error rate fell from 0.3416 to 0.3267 (p = 0.002).</p>
+<div class="js-only">
+<div class="people" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="pad slide" style="--c:var(--mint)"><label for="dose">Real to synthetic <output for="dose"></output></label><input id="dose" type="range" min="0" max="4" step="1" value="4"></div>
+<div class="sums three"><div><p>People helped</p><p class="sum win" data-help></p></div><div><p>Error rate</p><p class="sum" data-err></p></div><div><p>p-value</p><p class="sum" data-p></p></div></div>
+</div>
+</div>
+
+</div>
+</div></section>
+
+<div class="read">
+<section class="part">
+<h2>The question</h2>
+<div class="txt">
+<p>Some systems check who you are by how you move the mouse. They need a lot of your movement first. If someone has only given you a little, can a generator learn their style and make more training examples?</p>
+</div>
+</section>
+<section class="part">
+<h2>A fair comparison</h2>
+<div class="txt">
+<p>We compared each person with themselves. Both versions used the same authenticator, prepared the data the same way and were scored only on real movement. The only difference was the added synthetic data.</p>
+<figure><div class="match">
+<div class="g"><p>Without synthetic data</p><div class="cells" aria-hidden="true"><i class="real"></i><i class="real"></i><i class="real"></i><i class="real"></i><i class="real"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="g"><p>With synthetic data</p><div class="cells" aria-hidden="true"><i class="real"></i><i class="real"></i><i class="real"></i><i class="real"></i><i class="real"></i><i class="syn"></i><i class="syn"></i><i class="syn"></i><i class="syn"></i><i class="syn"></i><i class="syn"></i><i class="syn"></i><i class="syn"></i><i class="syn"></i></div></div>
+<p><b>Both are tested on real movement only,</b> including impostors the model never saw in training.</p>
+</div><figcaption>Dark squares are real sequences and green ones are synthetic. A diagram of the design, not to scale.</figcaption></figure>
+<p>My part was rebuilding the generator, TimeGAN, in PyTorch and checking it against the original TensorFlow version one operation at a time. I also extended it to handle movements of different lengths, since real ones aren’t all the same size.</p>
+</div>
+</section>
+<section class="part">
+<h2>The mouse was giving people away</h2>
+<div class="txt">
+<p>Mice report their position at different speeds. If one person’s mouse reports faster than everybody else’s, a model can recognize the mouse and look brilliant. One participant had an error rate of 0.002 that way. Compared only with the other fast mouse in the study, it rose to 0.37.</p>
+<p>So we compared people only with others whose mice reported at the same speed.</p>
+</div>
+</section>
+<section class="part">
+<h2>The numbers</h2>
+<div class="txt">
+<p>Across 14 people, the average error rate fell from 0.3416 with no synthetic data to 0.3267 at the largest amount.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Results by amount of synthetic data"><table>
+<caption class="vh">Mean reduction in equal error rate for each ratio of real to synthetic data, single-sequence decisions</caption>
+<thead><tr><th scope="col">Real to synthetic</th><th scope="col">Error reduced by</th><th scope="col">People helped</th><th scope="col">p-value</th></tr></thead>
+<tbody><tr><th scope="row">1 to 1</th><td class="num">0.0093</td><td class="num">10 of 14</td><td class="num">0.134</td></tr><tr><th scope="row">1 to 2</th><td class="num">0.0104</td><td class="num">10 of 14</td><td class="num">0.060</td></tr><tr><th scope="row">1 to 3</th><td class="num">0.0142</td><td class="num">12 of 14</td><td class="num">0.004</td></tr><tr><th scope="row">1 to 5</th><td class="num">0.0149</td><td class="num">13 of 14</td><td class="num">0.002</td></tr></tbody></table></div>
+<p class="note">From Table II. Each person was trained three times and the tests use one average per person.</p>
+</div>
+</section>
+<section class="part">
+<h2>Where it breaks</h2>
+<div class="txt">
+<p>An error rate near one in three is far too high to guard an account with. This shows that synthetic data can help a little, not that the problem is solved.</p>
+<p>The gain was only significant when judging one movement at a time. When we averaged several movements before deciding, no ratio reached significance. The study also covers just 14 people and one kind of generator, and the dataset is internal, so others can’t rerun it yet.</p>
+</div>
+</section>
+
+</div>
+</article>
+<a class="next lilac" href="../notes/search-quality.html"><span>Next</span><strong class="big" style="font-size:clamp(2rem,4.6vw,4.8rem)">Right document, wrong answer.</strong></a>
+</main>
+<footer class="foot">
+<ul>
+<li><a href="mailto:karthik.godugolla@gmail.com">karthik.godugolla@gmail.com</a></li>
+<li><a href="https://github.com/KARTHIKGODUGOLLA">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/karthikgodugolla">LinkedIn</a></li>
+</ul>
+<a href="#top">Back to top</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How late does the bus look right now? | Karthik Godugolla</title>
+<meta name="description" content="A small analytics project on MBTA bus predictions. Get a bus stuck and watch the dashboard’s score fall while the buses stay the same.">
+<link rel="canonical" href="https://karthikgodugolla.github.io/work/mbta.html">
+<meta name="theme-color" content="#FFC72C">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karthik Godugolla">
+<meta property="og:title" content="How late does the bus look right now? | Karthik Godugolla">
+<meta property="og:description" content="A small analytics project on MBTA bus predictions. Get a bus stuck and watch the dashboard’s score fall while the buses stay the same.">
+<meta property="og:url" content="https://karthikgodugolla.github.io/work/mbta.html">
+<meta property="og:image" content="https://karthikgodugolla.github.io/assets/portfolio/social/mbta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How late does the bus look right now? | Karthik Godugolla">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/portfolio/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/portfolio/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../assets/portfolio/site.css">
+<script src="../assets/portfolio/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="yellow">
+<header class="bar">
+<a class="name" href="../index.html#top">Karthik Godugolla</a>
+<nav aria-label="Main"><ul><li><a href="../index.html#projects" aria-current="true">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</header>
+</div>
+<main id="main">
+<article>
+<div class="top yellow"><div class="in">
+<p class="proj">MBTA Bus Reliability, an early prototype</p>
+<h1>One stuck bus can wreck the whole score.</h1>
+<p class="lead">My dashboard counts rows, and riders wait for buses. Those aren’t the same thing.</p>
+<p class="go"><a class="btn" href="https://github.com/KARTHIKGODUGOLLA/MBTA-Bus-Reliability">View the code</a><a class="link" href="https://github.com/KARTHIKGODUGOLLA/MBTA-Bus-Reliability/blob/main/DATA.md">Data sources and limits</a></p>
+</div></div>
+<section class="stage yellow"><div class="in duo">
+<div class="words">
+<h2>Get a bus stuck</h2>
+<p>Five buses run on time. Bus 6 is seven minutes behind, and the longer it sits in the feed, the more rows it adds.</p>
+<p class="fine">Six invented buses, checked every two minutes. Each square is one saved row. Green rows are between one minute early and five minutes late, the same rule the dashboard uses.</p>
+</div>
+<div>
+<div class="rig" data-bus role="group" aria-label="Six invented buses">
+<p class="pad nojs">Five buses run on time and one is seven minutes late. Counted once each, 83% are on time. If the late bus sits in the feed for another 44 minutes, the dashboard’s share drops to 49%.</p>
+<div class="js-only">
+<div class="lanes" aria-hidden="true"><div class="lane"><span>Bus 1</span><div class="road"></div></div><div class="lane"><span>Bus 2</span><div class="road"></div></div><div class="lane"><span>Bus 3</span><div class="road"></div></div><div class="lane"><span>Bus 4</span><div class="road"></div></div><div class="lane"><span>Bus 5</span><div class="road"></div></div><div class="lane"><span>Bus 6</span><div class="road late"></div></div></div>
+<div class="pad slide" style="--c:var(--yellow)"><label for="stuck">Bus 6 gets stuck for <output for="stuck"></output></label><input id="stuck" type="range" min="0" max="44" step="4" value="24"></div>
+<div class="sums"><div><p>Share of rows on time</p><p class="sum lose" data-rows></p><p class="t"><span data-n></span> rows saved</p></div><div><p>Buses on time</p><p class="sum win">5 of 6</p><p class="t">Never changes</p></div></div>
+</div>
+</div>
+
+</div>
+</div></section>
+
+<div class="read">
+<section class="part">
+<h2>Looks late, or is late?</h2>
+<div class="txt">
+<p>A bus is scheduled for 8:10. The transit feed now predicts 8:14. How late is it?</p>
+<p>The honest answer is “it looks four minutes late.” The feed gives predictions, so the dashboard reports predicted delay and says that on the page. It never calls the result on-time performance. When the bus really arrives, nobody knows yet.</p>
+</div>
+</section>
+<section class="part">
+<h2>How it works</h2>
+<div class="txt">
+<p>The collector is a small Python script. Each run saves a snapshot of predictions and schedules from the public MBTA feed to SQLite. SQL turns those rows into route and stop summaries, and Streamlit shows them.</p>
+<pre tabindex="0" role="region" aria-label="SQL for the main measure"><code>SELECT
+    route_id,
+    COUNT(*) AS observations,
+    ROUND(AVG(delay_seconds) / 60.0, 2) AS avg_delay_min,
+    ROUND(100.0 * SUM(delay_seconds BETWEEN -60 AND 300)
+          / COUNT(*), 1) AS on_time_pct
+FROM snapshots
+WHERE delay_seconds IS NOT NULL
+GROUP BY route_id</code></pre>
+<p class="note">From <a href="https://github.com/KARTHIKGODUGOLLA/MBTA-Bus-Reliability/blob/main/src/metrics.py">metrics.py</a>, with the two limits written in. I chose them. They aren’t an MBTA standard, and the column name <code>on_time_pct</code> promises more than it measures.</p>
+<p>The repository includes an offline demo with invented records, so you can run it without an account or a key.</p>
+</div>
+</section>
+<section class="part">
+<h2>Where it breaks</h2>
+<div class="txt">
+<ul>
+<li>A bus that stays in the feed for several snapshots is counted several times.</li>
+<li>Collecting more often can change the average even if the buses don’t.</li>
+<li>Trips without a matching schedule are left out.</li>
+<li>It’s an early prototype. Collection is started by hand and it doesn’t retry.</li>
+</ul>
+<p>To measure real punctuality, I’d need observed arrivals and one row per trip and stop. This is an independent project and isn’t affiliated with the MBTA.</p>
+</div>
+</section>
+
+</div>
+</article>
+<a class="next mint" href="../research/synthetic-mouse-data.html"><span>Next</span><strong class="big" style="font-size:clamp(2rem,4.6vw,4.8rem)">Synthetic data helped 13 of 14 people. A little.</strong></a>
+</main>
+<footer class="foot">
+<ul>
+<li><a href="mailto:karthik.godugolla@gmail.com">karthik.godugolla@gmail.com</a></li>
+<li><a href="https://github.com/KARTHIKGODUGOLLA">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/karthikgodugolla">LinkedIn</a></li>
+</ul>
+<a href="#top">Back to top</a>
+</footer>
+</body>
+</html>
