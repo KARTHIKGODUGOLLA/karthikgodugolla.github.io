@@ -6,7 +6,7 @@
 <title>How late does the bus look right now? | Karthik Godugolla</title>
 <meta name="description" content="A small analytics project on MBTA bus predictions. Get a bus stuck and watch the dashboard’s score fall while the buses stay the same.">
 <link rel="canonical" href="https://karthikgodugolla.github.io/work/mbta.html">
-<meta name="theme-color" content="#FFC72C">
+<meta name="theme-color" content="#DBE8FF">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Karthik Godugolla">
 <meta property="og:title" content="How late does the bus look right now? | Karthik Godugolla">
@@ -23,42 +23,38 @@
 <link rel="stylesheet" href="../assets/portfolio/site.css">
 <script src="../assets/portfolio/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
-<body id="top">
+<body id="top" class="yellow">
 <a class="skip" href="#main">Skip to content</a>
-<div class="yellow">
-<header class="bar">
-<a class="name" href="../index.html#top">Karthik Godugolla</a>
-<nav aria-label="Main"><ul><li><a href="../index.html#projects" aria-current="true">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
-</header>
-</div>
+<header class="bar"><div class="in">
+<a class="name" href="../index.html#top"><img src="../assets/portfolio/me/karthik-small.webp" width="36" height="36" alt="">Karthik Godugolla</a>
+<nav aria-label="Main"><ul><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#projects" aria-current="true">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</div></header>
 <main id="main">
 <article>
-<div class="top yellow"><div class="in">
+<div class="title"><div class="in">
 <p class="proj">MBTA Bus Reliability, an early prototype</p>
 <h1>One stuck bus can wreck the whole score.</h1>
 <p class="lead">My dashboard counts rows, and riders wait for buses. Those aren’t the same thing.</p>
-<p class="go"><a class="btn" href="https://github.com/KARTHIKGODUGOLLA/MBTA-Bus-Reliability">View the code</a><a class="link" href="https://github.com/KARTHIKGODUGOLLA/MBTA-Bus-Reliability/blob/main/DATA.md">Data sources and limits</a></p>
+<p class="kit">Python, SQL, SQLite, Streamlit</p>
+<ul class="links"><li><a href="https://github.com/KARTHIKGODUGOLLA/MBTA-Bus-Reliability">View the code</a></li><li><a href="https://github.com/KARTHIKGODUGOLLA/MBTA-Bus-Reliability/blob/main/DATA.md">Data sources and limits</a></li></ul>
 </div></div>
-<section class="stage yellow"><div class="in duo">
-<div class="words">
-<h2>Get a bus stuck</h2>
-<p>Five buses run on time. Bus 6 is seven minutes behind, and the longer it sits in the feed, the more rows it adds.</p>
-<p class="fine">Six invented buses, checked every two minutes. Each square is one saved row. Green rows are between one minute early and five minutes late, the same rule the dashboard uses.</p>
-</div>
-<div>
-<div class="rig" data-bus role="group" aria-label="Six invented buses">
+<div class="stage in">
+<h2 class="vh">Get a bus stuck</h2>
+<div class="mat"><div class="rig" data-bus role="group" aria-label="Six invented buses">
 <p class="pad nojs">Five buses run on time and one is seven minutes late. Counted once each, 83% are on time. If the late bus sits in the feed for another 44 minutes, the dashboard’s share drops to 49%.</p>
 <div class="js-only">
 <div class="lanes" aria-hidden="true"><div class="lane"><span>Bus 1</span><div class="road"></div></div><div class="lane"><span>Bus 2</span><div class="road"></div></div><div class="lane"><span>Bus 3</span><div class="road"></div></div><div class="lane"><span>Bus 4</span><div class="road"></div></div><div class="lane"><span>Bus 5</span><div class="road"></div></div><div class="lane"><span>Bus 6</span><div class="road late"></div></div></div>
-<div class="pad slide" style="--c:var(--yellow)"><label for="stuck">Bus 6 gets stuck for <output for="stuck"></output></label><input id="stuck" type="range" min="0" max="44" step="4" value="24"></div>
+<div class="pad slide"><label for="stuck">Bus 6 gets stuck for <output for="stuck"></output></label><input id="stuck" type="range" min="0" max="44" step="4" value="24"></div>
 <div class="sums"><div><p>Share of rows on time</p><p class="sum lose" data-rows></p><p class="t"><span data-n></span> rows saved</p></div><div><p>Buses on time</p><p class="sum win">5 of 6</p><p class="t">Never changes</p></div></div>
 </div>
+</div></div>
+<div class="after note">
+<p>Five buses run on time. Bus 6 is seven minutes behind, and the longer it sits in the feed, the more rows it adds.</p>
+<p>Six invented buses, checked every two minutes. Each square is one saved row. Green rows are between one minute early and five minutes late, the same rule the dashboard uses.</p>
 </div>
 
 </div>
-</div></section>
-
-<div class="read">
+<div class="in">
 <section class="part">
 <h2>Looks late, or is late?</h2>
 <div class="txt">
@@ -98,15 +94,15 @@ GROUP BY route_id</code></pre>
 
 </div>
 </article>
-<a class="next mint" href="../research/synthetic-mouse-data.html"><span>Next</span><strong class="big" style="font-size:clamp(2rem,4.6vw,4.8rem)">Synthetic data helped 13 of 14 people. A little.</strong></a>
+<div class="in"><p class="next"><span class="mute">Next</span><br><a href="../research/synthetic-mouse-data.html">Synthetic data helped 13 of 14 people. A little.</a></p></div>
 </main>
-<footer class="foot">
-<ul>
+<footer class="foot"><div class="in">
+<ul class="links">
 <li><a href="mailto:karthik.godugolla@gmail.com">karthik.godugolla@gmail.com</a></li>
 <li><a href="https://github.com/KARTHIKGODUGOLLA">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/karthikgodugolla">LinkedIn</a></li>
 </ul>
-<a href="#top">Back to top</a>
-</footer>
+<ul class="links"><li><a href="#top">Back to top</a></li></ul>
+</div></footer>
 </body>
 </html>

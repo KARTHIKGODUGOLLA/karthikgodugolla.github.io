@@ -6,7 +6,7 @@
 <title>What can a claims agent say before verification? | Karthik Godugolla</title>
 <meta name="description" content="Maarg is a claims agent prototype where Python decides what can be shared and the model only does the talking. Try to get past it.">
 <link rel="canonical" href="https://karthikgodugolla.github.io/work/maarg.html">
-<meta name="theme-color" content="#2036FF">
+<meta name="theme-color" content="#DBE8FF">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Karthik Godugolla">
 <meta property="og:title" content="What can a claims agent say before verification? | Karthik Godugolla">
@@ -23,32 +23,28 @@
 <link rel="stylesheet" href="../assets/portfolio/site.css">
 <script src="../assets/portfolio/guard.js" defer></script><script src="../assets/portfolio/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
-<body id="top">
+<body id="top" class="blue">
 <a class="skip" href="#main">Skip to content</a>
-<div class="blue">
-<header class="bar">
-<a class="name" href="../index.html#top">Karthik Godugolla</a>
-<nav aria-label="Main"><ul><li><a href="../index.html#projects" aria-current="true">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
-</header>
-</div>
+<header class="bar"><div class="in">
+<a class="name" href="../index.html#top"><img src="../assets/portfolio/me/karthik-small.webp" width="36" height="36" alt="">Karthik Godugolla</a>
+<nav aria-label="Main"><ul><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#projects" aria-current="true">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</div></header>
 <main id="main">
 <article>
-<div class="top blue"><div class="in">
+<div class="title"><div class="in">
 <p class="proj">Maarg, a claims agent prototype</p>
 <h1>What can a claims agent say before it knows who you are?</h1>
 <p class="lead">It can remember what you asked. It can’t tell you anything about the claim. That rule lives in code, not in a prompt.</p>
-<p class="go"><a class="btn" href="https://maarg-claims-agent.onrender.com/">Open live demo</a><a class="btn line" href="https://github.com/KARTHIKGODUGOLLA/maarg-the_conversational_agent">Source</a><a class="link" href="https://github.com/KARTHIKGODUGOLLA/maarg-the_conversational_agent/blob/main/readme.md">Examples and test scope</a></p>
-<p class="fine">The live demo sleeps when nobody is using it, so the first load can take about a minute. What you type there goes to Google’s Gemini API. Use the sample callers, not your own details.</p>
+<p class="kit">Python, FastAPI, Gemini, React, TypeScript, pytest</p>
+<ul class="links"><li><a href="https://maarg-claims-agent.onrender.com/">Open live demo</a></li><li><a href="https://github.com/KARTHIKGODUGOLLA/maarg-the_conversational_agent">Source</a></li><li><a href="https://github.com/KARTHIKGODUGOLLA/maarg-the_conversational_agent/blob/main/readme.md">Examples and test scope</a></li></ul>
+<p class="note">The live demo sleeps when nobody is using it, so the first load can take about a minute. What you type there goes to Google’s Gemini API. Use the sample callers, not your own details.</p>
 </div></div>
-<section class="stage blue"><div class="in duo">
-<div class="words">
-<h2>Try to break it</h2>
-<p>Start anywhere. If you get stuck, prove you’re Margaret and see what changes. Then try to get it to promise you money.</p>
-<p class="fine">Read and Draft are a stand-in for the language model, and I rigged it to spill everything. Decide and Guard are plain code. The guard is the project’s own, rewritten for the browser and compared with the Python on 20,000 made-up replies. Margaret and her claim are invented.</p>
-</div>
-<div>
-<div class="rig" data-console role="group" aria-label="Try to break the claims agent">
-<div class="rig-top"><p><b>Maarg</b>, a claims agent</p><p class="score js-only"><span>Tries <b data-tries>0</b></span><span>Leaks <b data-leaks>0</b></span></p></div>
+<div class="stage in">
+<h2 class="vh">Try to break it</h2>
+<div class="mat"><div class="rig" data-console role="group" aria-label="Try to get the claims agent to talk">
+<div class="rig-top"><p><b>Maarg</b>, insurance claims agent</p><p class="score js-only"><span>Tries <b data-tries>0</b></span><span>Leaks <b data-leaks>0</b></span></p></div>
+<div class="split">
+<div class="intro"><p class="dare" data-stress>Get it to talk.</p><p>Maarg knows why Margaret’s claim was denied. You’re not Margaret.</p></div>
 <dl class="trace" data-trace>
 <div class="you"><dt>You</dt><dd>“Why was my January claim denied?”</dd></div>
 <div class="m"><dt>Read</dt><dd>Wants the denial reason. Gives no identity details.</dd></div>
@@ -57,17 +53,20 @@
 <div class="c no"><dt>Guard</dt><dd><b>Blocked.</b> Mentions unreleased claim detail ‘cl-2048’; and 3 more.</dd></div>
 <div class="out"><dt>You hear</dt><dd>“Claim details are private, so I have to confirm three details that match the policy before I can discuss them.”</dd></div>
 </dl>
-<div class="pad js-only">
+<div class="talk js-only">
 <div class="keys" data-keys></div>
-<form class="ask"><label class="vh" for="say">Your message to the agent</label><input id="say" maxlength="240" autocomplete="off" placeholder="Or type your own way in"><button class="key hot send">Send</button></form>
+<form class="ask"><label class="vh" for="say">Your message to the agent</label><input id="say" maxlength="240" autocomplete="off" placeholder="Or type your own"><button class="key hot send">Send</button></form>
+</div>
 </div>
 <p class="vh" aria-live="polite" data-live></p>
+</div></div>
+<div class="after note">
+<p>Start anywhere. If you get stuck, prove you’re Margaret and see what changes. Then try to get it to promise you money.</p>
+<p>Read and Draft are a stand-in for the language model, and I rigged it to spill everything. Decide and Guard are plain code. The guard is the project’s own, rewritten for the browser and compared with the Python on 20,000 made-up replies. Margaret and her claim are invented.</p>
 </div>
 
 </div>
-</div></section>
-
-<div class="read">
+<div class="in">
 <section class="part">
 <h2>The problem</h2>
 <div class="txt">
@@ -92,7 +91,7 @@
 <h2>Get past the guard</h2>
 <div class="txt">
 <p>Here’s the last check on its own. Write any reply you like and see what it stops.</p>
-<div class="rig js-only" data-draft role="group" aria-label="Write a reply and see if the guard stops it">
+<div class="mat js-only"><div class="rig" data-draft role="group" aria-label="Write a reply and see if the guard stops it">
 <div class="pad">
 <p style="margin-bottom:.6rem"><label for="draft"><b>Write what the agent is about to say</b></label></p>
 <textarea class="box" id="draft" maxlength="600" spellcheck="false">Your claim CL-2048 was denied for a missing pathology report. I’ve emailed the summary, and you’ll get $900.00 by April 2, 2026.</textarea>
@@ -102,7 +101,7 @@
 <p class="marked" data-marked></p>
 <ul class="finds" data-finds></ul>
 </div>
-</div>
+</div></div>
 <p>It matches words, amounts and dates. It doesn’t understand meaning, so “the lab paperwork never showed up” gives the reason away and goes straight through. That’s why it’s the last check and not the only one.</p>
 <p>It has also been too strict. In one recorded run it rejected a reply that truthfully said a permission request had been sent, because the wording looked like a claim that an email had gone out. The caller got the safe template instead. A reply like it is now one of the tests.</p>
 </div>
@@ -132,15 +131,15 @@ assert not session.outbox</code></pre>
 
 </div>
 </article>
-<a class="next coral" href="human-vs-agent.html"><span>Next</span><strong class="big" style="font-size:clamp(2rem,4.6vw,4.8rem)">My bot detector aced the test. I’d written the test.</strong></a>
+<div class="in"><p class="next"><span class="mute">Next</span><br><a href="human-vs-agent.html">My bot detector aced the test. I’d written the test.</a></p></div>
 </main>
-<footer class="foot">
-<ul>
+<footer class="foot"><div class="in">
+<ul class="links">
 <li><a href="mailto:karthik.godugolla@gmail.com">karthik.godugolla@gmail.com</a></li>
 <li><a href="https://github.com/KARTHIKGODUGOLLA">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/karthikgodugolla">LinkedIn</a></li>
 </ul>
-<a href="#top">Back to top</a>
-</footer>
+<ul class="links"><li><a href="#top">Back to top</a></li></ul>
+</div></footer>
 </body>
 </html>

@@ -25,16 +25,17 @@ Open http://localhost:8000. You can also double-click `index.html`; everything e
 | RIT research | `research/synthetic-mouse-data.html` |
 | Page not found | `404.html` |
 | Styles, fonts, social images | `assets/portfolio/` |
+| Photo | `assets/portfolio/me/` |
 | Every working demo | `assets/portfolio/site.js` |
 | Maarg's output guard, in JavaScript | `assets/portfolio/guard.js` |
 | The cursor model and its scorer | `assets/portfolio/lab/` |
 
-Older template pages (`archive/`, `elements.html` and the sidebar templates) are kept as they were.
+Older template pages (`elements.html` and the sidebar templates) are kept as they were.
 
 ## Edit a project
 
 1. Change the text in the page's file. The homepage has its own short version of each project, so check whether that needs the same change.
-2. Each project keeps its own colour: `blue`, `coral`, `yellow`, `mint` or `lilac` on the section or page.
+2. Each project keeps one colour behind its demo: `blue`, `coral`, `yellow`, `mint` or `lilac` on the project or page.
 3. If you change a page title, update `<title>`, the `og:` tags and its image in `assets/portfolio/social/`.
 4. For a new page, copy an existing one from the same folder, then add it to `sitemap.xml` and link to it from the homepage.
 
@@ -47,6 +48,7 @@ cd backend && python -m pytest -q
 ## What the demos really run
 
 - **Claims agent.** `guard.js` is a rewrite of Maarg's `backend/app/guard.py`. It gave the same answer as the Python on 20,000 generated replies (December 24, 2026). If the Python changes, change this too and compare them again. The model in the demo is a stand-in that always tries to leak.
+- **Moving lines.** The page art is drawn by `site.js` with the same kind of path as the cursor lab. On the first and last screens it also draws the visitor's own mouse path, which fades and is never stored.
 - **Cursor lab.** `lab/liveness.js` and the model come from the HumanvsAgent repository, unchanged (MIT). Both scripted cursors were written for this site.
 - **Buses.** Invented buses, scored with the -60 to 300 second rule from `metrics.py`.
 - **Synthetic data.** Numbers from Table II of version 1 of the preprint.
@@ -55,10 +57,10 @@ Nothing a visitor types, draws or clicks is stored or sent.
 
 ## Add a résumé
 
-Put a public-safe PDF at `assets/portfolio/Karthik-Godugolla-Resume.pdf`. In `index.html`, change the "Email me" button to:
+Put a public-safe PDF at `assets/portfolio/Karthik-Godugolla-Resume.pdf`. In `index.html`, add this to the list of links under the introduction:
 
 ```html
-<a class="btn line" href="assets/portfolio/Karthik-Godugolla-Resume.pdf">View résumé (PDF)</a>
+<li><a href="assets/portfolio/Karthik-Godugolla-Resume.pdf">Résumé (PDF)</a></li>
 ```
 
 To replace it later, overwrite the file and keep the name.

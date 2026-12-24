@@ -6,7 +6,7 @@
 <title>When a classifier learned the generator | Karthik Godugolla</title>
 <meta name="description" content="A cursor classifier looked excellent until it met automation I hadn’t written. Race your cursor against two scripts and see what it had really learned.">
 <link rel="canonical" href="https://karthikgodugolla.github.io/work/human-vs-agent.html">
-<meta name="theme-color" content="#FF6173">
+<meta name="theme-color" content="#DBE8FF">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Karthik Godugolla">
 <meta property="og:title" content="When a classifier learned the generator | Karthik Godugolla">
@@ -23,43 +23,39 @@
 <link rel="stylesheet" href="../assets/portfolio/site.css">
 <script src="../assets/portfolio/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
-<body id="top">
+<body id="top" class="coral">
 <a class="skip" href="#main">Skip to content</a>
-<div class="coral">
-<header class="bar">
-<a class="name" href="../index.html#top">Karthik Godugolla</a>
-<nav aria-label="Main"><ul><li><a href="../index.html#projects" aria-current="true">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
-</header>
-</div>
+<header class="bar"><div class="in">
+<a class="name" href="../index.html#top"><img src="../assets/portfolio/me/karthik-small.webp" width="36" height="36" alt="">Karthik Godugolla</a>
+<nav aria-label="Main"><ul><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#projects" aria-current="true">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</div></header>
 <main id="main">
 <article>
-<div class="top coral"><div class="in">
+<div class="title"><div class="in">
 <p class="proj">Human vs Agent, a cursor movement experiment</p>
 <h1>My bot detector aced the test. I’d written the test.</h1>
 <p class="lead">My best score came from a mistake. The classifier wasn’t spotting automation. It was spotting my automation.</p>
-<p class="go"><a class="btn" href="https://github.com/KARTHIKGODUGOLLA/HumanvsAgent">Browser prototype</a><a class="link" href="https://github.com/KARTHIKGODUGOLLA/HumanvsAgent/blob/main/MODEL.md">Model notes</a></p>
+<p class="kit">Python, scikit-learn, JavaScript</p>
+<ul class="links"><li><a href="https://github.com/KARTHIKGODUGOLLA/HumanvsAgent">Browser prototype</a></li><li><a href="https://github.com/KARTHIKGODUGOLLA/HumanvsAgent/blob/main/MODEL.md">Model notes</a></li></ul>
 </div></div>
-<section class="stage coral"><div class="in duo">
-<div class="words">
-<h2>Race it</h2>
-<p>Click the button a few times yourself. Then send the two scripts. The textbook one is written to the same formula my training script followed. The stranger’s eases in, corrects itself at the end and has an uneven clock.</p>
-<p class="fine">A longer bar means more human, and the yellow line is the cut-off. This is the project’s exported model, unchanged, running on your device. Nothing is saved or sent. It learned from mouse movement, so a finger may confuse it. I wrote both scripts for this page.</p>
-</div>
-<div>
-<div class="rig" data-lab role="group" aria-label="Cursor lab">
+<div class="stage in">
+<h2 class="vh">Race it</h2>
+<div class="mat"><div class="rig" data-lab role="group" aria-label="Cursor lab">
 <p class="pad nojs">With scripts turned on, this runs the real model on your own cursor and on two scripted ones.</p>
 <div class="js-only">
 <div class="field"><canvas aria-hidden="true"></canvas><button class="target" type="button">Click me</button><button class="grip" type="button" tabindex="-1" aria-hidden="true"></button><p class="hint">Click the button. The model scores how you got there.</p></div>
 <div class="runs"><div data-run="you"><p>You</p><p class="v">Not yet</p><div class="meter" aria-hidden="true"><i></i></div><p class="t">No tries</p></div><div data-run="mine"><p>Textbook script</p><p class="v">Not yet</p><div class="meter" aria-hidden="true"><i></i></div><p class="t">No tries</p></div><div data-run="other"><p>Stranger’s script</p><p class="v">Not yet</p><div class="meter" aria-hidden="true"><i></i></div><p class="t">No tries</p></div></div>
-<div class="pad keys"><button class="key hot" type="button" data-go="mine">Send the textbook script</button><button class="key hot" type="button" data-go="other">Send a stranger’s script</button></div>
+<div class="pad keys"><button class="key" type="button" data-go="mine">Send the textbook script</button><button class="key" type="button" data-go="other">Send a stranger’s script</button></div>
 </div>
 <p class="vh" aria-live="polite" data-live></p>
+</div></div>
+<div class="after note">
+<p>Click the button a few times yourself. Then send the two scripts. The textbook one is written to the same formula my training script followed. The stranger’s eases in, corrects itself at the end and has an uneven clock.</p>
+<p>A longer bar means more human, and the red line is the cut-off. This is the project’s exported model, unchanged, running on your device. Nothing is saved or sent. It learned from mouse movement, so a finger may confuse it. I wrote both scripts for this page.</p>
 </div>
 
 </div>
-</div></section>
-
-<div class="read">
+<div class="in">
 <section class="part">
 <h2>What happened</h2>
 <div class="txt">
@@ -111,15 +107,15 @@
 
 </div>
 </article>
-<a class="next yellow" href="mbta.html"><span>Next</span><strong class="big" style="font-size:clamp(2rem,4.6vw,4.8rem)">One stuck bus can wreck the whole score.</strong></a>
+<div class="in"><p class="next"><span class="mute">Next</span><br><a href="mbta.html">One stuck bus can wreck the whole score.</a></p></div>
 </main>
-<footer class="foot">
-<ul>
+<footer class="foot"><div class="in">
+<ul class="links">
 <li><a href="mailto:karthik.godugolla@gmail.com">karthik.godugolla@gmail.com</a></li>
 <li><a href="https://github.com/KARTHIKGODUGOLLA">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/karthikgodugolla">LinkedIn</a></li>
 </ul>
-<a href="#top">Back to top</a>
-</footer>
+<ul class="links"><li><a href="#top">Back to top</a></li></ul>
+</div></footer>
 </body>
 </html>

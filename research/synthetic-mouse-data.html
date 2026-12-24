@@ -6,7 +6,7 @@
 <title>Can synthetic training data improve mouse-based authentication? | Karthik Godugolla</title>
 <meta name="description" content="An RIT preprint on training mouse-based authentication with synthetic data: how we tested it, what improved, and where the gains stop.">
 <link rel="canonical" href="https://karthikgodugolla.github.io/research/synthetic-mouse-data.html">
-<meta name="theme-color" content="#35E2AE">
+<meta name="theme-color" content="#DBE8FF">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Karthik Godugolla">
 <meta property="og:title" content="Can synthetic training data improve mouse-based authentication? | Karthik Godugolla">
@@ -23,43 +23,39 @@
 <link rel="stylesheet" href="../assets/portfolio/site.css">
 <script src="../assets/portfolio/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
-<body id="top">
+<body id="top" class="mint">
 <a class="skip" href="#main">Skip to content</a>
-<div class="mint">
-<header class="bar">
-<a class="name" href="../index.html#top">Karthik Godugolla</a>
-<nav aria-label="Main"><ul><li><a href="../index.html#projects">Work</a></li><li><a href="../index.html#research" aria-current="true">Research</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
-</header>
-</div>
+<header class="bar"><div class="in">
+<a class="name" href="../index.html#top"><img src="../assets/portfolio/me/karthik-small.webp" width="36" height="36" alt="">Karthik Godugolla</a>
+<nav aria-label="Main"><ul><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#research" aria-current="true">Research</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</div></header>
 <main id="main">
 <article>
-<div class="top mint"><div class="in">
+<div class="title"><div class="in">
 <p class="proj">RIT research, preprint</p>
 <h1>Synthetic data helped 13 of 14 people. A little.</h1>
 <p class="lead">We made up mouse movement to train a login system, then scored it only on the real thing.</p>
-<p class="go"><a class="btn" href="https://doi.org/10.5281/zenodo.22679677">Read the preprint</a></p>
-<p class="fine">“Scaling Synthetic Training Data for Mouse-Dynamics Authentication” by Karthik Godugolla, Charles Devlen and Daqing Hou, Rochester Institute of Technology. It hasn’t been peer reviewed.</p>
+
+<ul class="links"><li><a href="https://doi.org/10.5281/zenodo.22679677">Read the preprint</a></li></ul>
+<p class="note">“Scaling Synthetic Training Data for Mouse-Dynamics Authentication” by Karthik Godugolla, Charles Devlen and Daqing Hou, Rochester Institute of Technology. It hasn’t been peer reviewed.</p>
 </div></div>
-<section class="stage mint"><div class="in duo">
-<div class="words">
-<h2>Turn it up</h2>
-<p>Slide from no synthetic data to five made-up examples for every real one. Each bar is one of the 14 people. Most of the gain arrives by 1 to 3. After that, the generator mostly repeats kinds of movement it already knew how to make.</p>
-<p class="fine">From Table II of <a href="https://doi.org/10.5281/zenodo.22679677">version 1 of the preprint</a>, September 2026. The error rate is equal error rate, where lower is better: the point where wrongly accepting an impostor and wrongly rejecting the real person are equally likely. Bars show how many people improved, not which ones.</p>
-</div>
-<div>
-<div class="rig" data-dose role="group" aria-label="Results by amount of synthetic data">
+<div class="stage in">
+<h2 class="vh">Turn it up</h2>
+<div class="mat"><div class="rig" data-dose role="group" aria-label="Results by amount of synthetic data">
 <p class="pad nojs">At one real example to five synthetic ones, 13 of 14 people improved and the average error rate fell from 0.3416 to 0.3267 (p = 0.002).</p>
 <div class="js-only">
 <div class="people" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="pad slide" style="--c:var(--mint)"><label for="dose">Real to synthetic <output for="dose"></output></label><input id="dose" type="range" min="0" max="4" step="1" value="4"></div>
+<div class="pad slide"><label for="dose">Real to synthetic <output for="dose"></output></label><input id="dose" type="range" min="0" max="4" step="1" value="4"></div>
 <div class="sums three"><div><p>People helped</p><p class="sum win" data-help></p></div><div><p>Error rate</p><p class="sum" data-err></p></div><div><p>p-value</p><p class="sum" data-p></p></div></div>
 </div>
+</div></div>
+<div class="after note">
+<p>Slide from no synthetic data to five made-up examples for every real one. Each bar is one of the 14 people. Most of the gain arrives by 1 to 3. After that, the generator mostly repeats kinds of movement it already knew how to make.</p>
+<p>From Table II of <a href="https://doi.org/10.5281/zenodo.22679677">version 1 of the preprint</a>, September 2026. The error rate is equal error rate, where lower is better: the point where wrongly accepting an impostor and wrongly rejecting the real person are equally likely. Bars show how many people improved, not which ones.</p>
 </div>
 
 </div>
-</div></section>
-
-<div class="read">
+<div class="in">
 <section class="part">
 <h2>The question</h2>
 <div class="txt">
@@ -103,18 +99,25 @@
 <p>The gain was only significant when judging one movement at a time. When we averaged several movements before deciding, no ratio reached significance. The study also covers just 14 people and one kind of generator, and the dataset is internal, so others can’t rerun it yet.</p>
 </div>
 </section>
+<section class="part">
+<h2>Try it yourself</h2>
+<div class="txt">
+<p><a href="https://cognivow.com/">CogniVow</a> is a research prototype I built with the same kind of signal. It asks a different question from this paper: did a person or an AI agent make that click? You approve a pretend purchase and it shows you what it saw. It can get real people wrong, and it says so.</p>
+<p><a href="https://cognivow.com/demo/">Try the CogniVow demo</a></p>
+</div>
+</section>
 
 </div>
 </article>
-<a class="next lilac" href="../notes/search-quality.html"><span>Next</span><strong class="big" style="font-size:clamp(2rem,4.6vw,4.8rem)">Right document, wrong answer.</strong></a>
+<div class="in"><p class="next"><span class="mute">Next</span><br><a href="../notes/search-quality.html">Right document, wrong answer.</a></p></div>
 </main>
-<footer class="foot">
-<ul>
+<footer class="foot"><div class="in">
+<ul class="links">
 <li><a href="mailto:karthik.godugolla@gmail.com">karthik.godugolla@gmail.com</a></li>
 <li><a href="https://github.com/KARTHIKGODUGOLLA">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/karthikgodugolla">LinkedIn</a></li>
 </ul>
-<a href="#top">Back to top</a>
-</footer>
+<ul class="links"><li><a href="#top">Back to top</a></li></ul>
+</div></footer>
 </body>
 </html>

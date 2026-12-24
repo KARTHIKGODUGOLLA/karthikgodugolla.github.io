@@ -20,7 +20,95 @@
     return out;
   }
 
-  /* ---------------------------------------------------------------- headline
+  /* ---------------------------------------------------------------- mouse paths
+     The page art is made the way hands move: ease off, curve, slow down, settle.
+     Thick means slow, thin means fast. */
+  function rnd() { var u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
+  function curve(a, b, bend) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+    var p = [a[0] + dx * .3 + nx * bend * L, a[1] + dy * .3 + ny * bend * L], q = [a[0] + dx * .7 + nx * bend * L * .6, a[1] + dy * .7 + ny * bend * L * .6];
+    return function (u) { var i = 1 - u; return [i * i * i * a[0] + 3 * i * i * u * p[0] + 3 * i * u * u * q[0] + u * u * u * b[0], i * i * i * a[1] + 3 * i * i * u * p[1] + 3 * i * u * u * q[1] + u * u * u * b[1]]; };
+  }
+  function ease(u) { return u * u * u * (10 - 15 * u + 6 * u * u); }
+
+  $$("[data-paths]").forEach(function (host) {
+    var back = $(".behind", host), front = $(".ahead", host), b = back.getContext("2d"), f = front.getContext("2d"), you = $(".you", host);
+    var TINT = ["#2b50ff", "#ff4f5e", "#12b880", "#ffb400", "#8a5cff", "#ff7a2e"], W, H, runs = [], mine = [], on = false, last = 0;
+
+    function size() {
+      var r = host.getBoundingClientRect(), d = Math.min(1.5, window.devicePixelRatio || 1); W = r.width; H = r.height;
+      [[back, b], [front, f]].forEach(function (p) { p[0].width = W * d; p[0].height = H * d; p[1].setTransform(d, 0, 0, d, 0, 0); p[1].lineCap = "round"; });
+    }
+    function wander(i, start) {
+      var at = [W * (-.05 + Math.random() * .3), H * (.08 + Math.random() * .85)], p = [], hops = 3 + (Math.random() < .5 ? 1 : 0), k, u;
+      for (k = 0; k < hops; k++) {
+        var to = [W * ((k + 1) / hops + (Math.random() - .5) * .22), H * (.06 + Math.random() * .86)], c = curve(at, to, (.1 + Math.random() * .24) * (Math.random() < .5 ? -1 : 1));
+        for (u = 0; u < 60; u++) p.push(c(ease(u / 60)));
+        at = to;
+      }
+      p.w = p.map(function (q, n) { var o = p[n + 1] || p[n - 1]; return 1.8 + 7 / (1 + Math.hypot(o[0] - q[0], o[1] - q[1]) * 60 / W * 9); });
+      return { p: p, w: p.w, tint: TINT[i % TINT.length], t0: start, draw: 4200 + Math.random() * 2600, hold: 5200 + Math.random() * 3000 };
+    }
+    /* One smooth ribbon whose width follows the widths given. */
+    function ribbon(ctx, p, w, to, grow, tint, alpha) {
+      var up = [], dn = [], k, n = Math.floor(to), nx = 0, ny = 1; if (n < 1) return;
+      for (k = 0; k <= n; k++) {
+        var o = p[Math.max(0, k - 1)], c = p[Math.min(n, k + 1)], dx = c[0] - o[0], dy = c[1] - o[1], l = Math.hypot(dx, dy), h = w[k] * grow / 2;
+        if (l > 1.2) { nx = -dy / l; ny = dx / l; }
+        up.push([p[k][0] + nx * h, p[k][1] + ny * h]); dn.push([p[k][0] - nx * h, p[k][1] - ny * h]);
+      }
+      ctx.globalAlpha = alpha; ctx.fillStyle = tint; ctx.beginPath(); ctx.moveTo(up[0][0], up[0][1]);
+      up.concat(dn.reverse()).forEach(function (q) { ctx.lineTo(q[0], q[1]); }); ctx.closePath(); ctx.fill();
+    }
+    /* A soft edge around it, drawn in one go so it never doubles up. */
+    function halo(ctx, p, from, to, width, tint, alpha) {
+      ctx.globalAlpha = alpha; ctx.strokeStyle = tint; ctx.lineWidth = width; ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(p[from][0], p[from][1]);
+      for (var k = from + 1; k <= to; k++) ctx.lineTo(p[k][0], p[k][1]);
+      ctx.stroke();
+    }
+    function dot(ctx, q, r, tint, alpha) { ctx.globalAlpha = alpha; ctx.fillStyle = tint; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 7); ctx.fill(); }
+    function paint(now) {
+      b.clearRect(0, 0, W, H);
+      runs.forEach(function (r, i) {
+        var t = now - r.t0, n = r.p.length - 1, to = Math.min(1, t / r.draw) * n, out = (t - r.draw - r.hold) / 1800, k;
+        if (out >= 1) { runs[i] = wander(i, now + Math.random() * 1200); return; }
+        if (t <= 0) return;
+        var al = out > 0 ? 1 - out : 1;
+        halo(b, r.p, 0, to, 15, r.tint, .12 * al); ribbon(b, r.p, r.w, to, 1, r.tint, .9 * al);
+        for (k = 0; k <= to; k += 60) { dot(b, r.p[k], 14, r.tint, .16 * al); dot(b, r.p[k], 5.5, r.tint, al); }
+        if (t < r.draw) dot(b, r.p[Math.floor(to)], 6, "#17152b", 1);
+      });
+      f.clearRect(0, 0, W, H);
+      while (mine.length && now - mine[0][2] > 1700) mine.shift();
+      if (mine.length > 2) {
+        var w = mine.map(function (q, m) {
+          var o = mine[Math.max(0, m - 3)], v = Math.hypot(q[0] - o[0], q[1] - o[1]) / Math.max(4, q[2] - o[2]);
+          return (2.5 + 9 / (1 + v * 2)) * Math.max(0, 1 - (now - q[2]) / 1700);
+        });
+        halo(f, mine, Math.floor(mine.length / 3), mine.length - 1, 20, "#ff3d8b", .13); ribbon(f, mine, w, mine.length - 1, 1, "#ff3d8b", 1);
+      }
+    }
+    function tick(now) { if (!on) return; if (now - last > (mine.length ? 14 : 32)) { last = now; paint(now); } requestAnimationFrame(tick); }
+    function fill() { var n = performance.now(); runs = [0, 1, 2, 3, 4, 5].slice(0, W < 700 ? 4 : 6).map(function (i) { return wander(i, n - (i < 4 ? 7000 - i * 900 : 0)); }); }
+    size(); fill();
+    if (calm) { runs.forEach(function (r) { r.t0 = -r.draw - 1; r.hold = 1e9; }); paint(1); }
+    else {
+      new IntersectionObserver(function (e) { var was = on; on = e[0].isIntersecting; if (on && !was) requestAnimationFrame(tick); }).observe(host);
+      host.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        var r = host.getBoundingClientRect(), all = e.getCoalescedEvents && e.isTrusted ? e.getCoalescedEvents() : []; if (!all.length) all = [e];
+        all.forEach(function (q) {
+          var x = q.clientX - r.left, y = q.clientY - r.top, l = mine[mine.length - 1], t = q.timeStamp || e.timeStamp;
+          if (l && t - l[2] > 400) { mine = []; l = null; }
+          if (!l || Math.hypot(x - l[0], y - l[1]) > 2.5) mine.push([x, y, t]);
+        });
+        if (you && mine.length > 30) you.classList.add("on");
+      }, { passive: true });
+    }
+    var wide = W; window.addEventListener("resize", function () { if (Math.abs(host.clientWidth - wide) > 2) { wide = host.clientWidth; size(); fill(); if (calm) { runs.forEach(function (r) { r.t0 = -r.draw - 1; r.hold = 1e9; }); paint(1); } } });
+  });
+
+  /* ---------------------------------------------------------------- the dare
      It takes the hit: a blocked attempt squeezes the letters, a leak knocks them loose. */
   var head = $("[data-stress]"), letters = [];
   if (head && head.animate && !calm) {
@@ -39,12 +127,12 @@
       var far = Math.max(0, (right - l.getBoundingClientRect().left) / 900);
       if (kind === "block") {
         last = l.animate([
-          { fontStretch: "118%", transform: "none" },
-          { fontStretch: "76%", transform: "translateX(-5px)", offset: .35 },
-          { fontStretch: "118%", transform: "none" }
+          { fontStretch: "100%", transform: "none" },
+          { fontStretch: "76%", transform: "translateX(-3px)", offset: .35 },
+          { fontStretch: "100%", transform: "none" }
         ], { duration: 520, delay: far * 380, easing: "cubic-bezier(.3,0,.2,1)" });
       } else {
-        var x = (Math.random() - .5) * 46, y = 10 + Math.random() * 34, r = (Math.random() - .5) * 74;
+        var x = (Math.random() - .5) * 46, y = 8 + Math.random() * 26, r = (Math.random() - .5) * 74;
         last = l.animate([
           { transform: "none", easing: "cubic-bezier(.5,0,.9,.4)" },
           { transform: "translate(" + x + "px," + y + "px) rotate(" + r + "deg)", offset: .22 },
@@ -202,7 +290,7 @@
     var field = $(".field", lab), canvas = $("canvas", lab), target = $(".target", lab), grip = $(".grip", lab), hint = $(".hint", lab), live = $("[data-live]", lab);
     var ctx = canvas.getContext("2d"), pts = [], armed = false, busy = false, model = null, loading = null, W = 0, H = 0;
     var tally = { you: [0, 0], mine: [0, 0], other: [0, 0] };
-    var INK = { you: "#ffffff", mine: "#ff6173", other: "#ffc72c" };
+    var INK = { you: "#17152b", mine: "#e5394f", other: "#2b50ff" };
 
     function load() {
       if (loading) return loading;
@@ -252,12 +340,6 @@
       hint.textContent = says; live.textContent = says;
     }
 
-    function rnd() { var u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
-    function curve(a, b, bend) {
-      var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
-      var p = [a[0] + dx * .3 + nx * bend * L, a[1] + dy * .3 + ny * bend * L], q = [a[0] + dx * .7 + nx * bend * L * .6, a[1] + dy * .7 + ny * bend * L * .6];
-      return function (u) { var i = 1 - u; return [i * i * i * a[0] + 3 * i * i * u * p[0] + 3 * i * u * u * q[0] + u * u * u * b[0], i * i * i * a[1] + 3 * i * i * u * p[1] + 3 * i * u * u * q[1] + u * u * u * b[1]]; };
-    }
     /* Textbook: speed is curvature to the power of minus one third, every single time. */
     function textbook(a, b) {
       var f = curve(a, b, (.12 + Math.random() * .2) * (Math.random() < .5 ? -1 : 1)), N = 600, P = [], t = [0], i, out = [], j = 0;
@@ -278,7 +360,6 @@
     /* Stranger: ease in, ease out, a small correction at the end and an uneven clock. */
     function stranger(a, b) {
       var f = curve(a, b, (.03 + Math.random() * .12) * (Math.random() < .5 ? -1 : 1)), D = 650 + Math.random() * 350, cut = .72 + Math.random() * .16, ms = 0, x = 0, y = 0, out = [];
-      function ease(u) { return u * u * u * (10 - 15 * u + 6 * u * u); }
       while (ms < D) {
         var u = ms / D, p = f(u < cut ? ease(u / cut) * .93 : .93 + .07 * ease((u - cut) / (1 - cut)));
         x = x * .9 + rnd() * .15; y = y * .9 + rnd() * .15;
@@ -306,13 +387,11 @@
     }
     function finish() {
       if (!armed || busy) return;
-      var p = pts.slice(), cut = 0, i;
-      for (i = 1; i < p.length; i++) if (p[i][0] - p[i - 1][0] > 700) cut = i;
-      p = p.slice(cut);
+      var p = pts.slice();
       if (p.length < 8) { hint.textContent = "That click had no movement to score. Start from the far side and move to the button."; pts = []; return; }
       busy = true; armed = false; if (!model) hint.textContent = "Loading the model…";
       load().then(function () {
-        clear("you"); last.you = p; trail(p, "you");
+        last.you = p;
         score("you", p); setTimeout(function () { busy = false; move(); }, 900);
       }, function () { busy = false; armed = true; });
     }
@@ -320,7 +399,13 @@
       if (!armed || busy) return;
       var r = field.getBoundingClientRect(), all = [e];
       if (e.isTrusted && e.getCoalescedEvents) { var c = e.getCoalescedEvents(); if (c && c.length) all = c; }
-      all.forEach(function (q) { pts.push([q.timeStamp || e.timeStamp, q.clientX - r.left, q.clientY - r.top]); });
+      all.forEach(function (q) {
+        var now = [q.timeStamp || e.timeStamp, q.clientX - r.left, q.clientY - r.top], was = pts[pts.length - 1];
+        /* A long pause starts a new attempt, for the drawing and for the score. */
+        if (!was || now[0] - was[0] > 700) { pts = []; clear("you"); hint.textContent = "Now click the button."; }
+        else line(was, now, "you");
+        pts.push(now);
+      });
       if (pts.length > 4000) pts.splice(0, 2000);
     }
     field.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || e.pointerType === "pen") track(e); }, { passive: true });
@@ -337,7 +422,7 @@
       else { hint.textContent = "Drop the dot on the button."; move(); }
     });
     $$("[data-go]", lab).forEach(function (b) { b.addEventListener("click", function () { run(b.getAttribute("data-go")); }); });
-    if (window.matchMedia("(pointer: coarse)").matches) { target.textContent = "Drop here"; hint.textContent = "Drag the yellow dot to the button."; }
+    if (window.matchMedia("(pointer: coarse)").matches) { target.textContent = "Drop here"; hint.textContent = "Drag the dot to the button."; }
     size(); move();
     /* Show what the page is about once, when the lab first comes into view. */
     if (window.IntersectionObserver) new IntersectionObserver(function (e, o) {

@@ -6,7 +6,7 @@
 <title>Why a SQL count belongs in SQL | Karthik Godugolla</title>
 <meta name="description" content="A language model saw all 28 rows and still miscounted. A short note on sending counting questions to a database.">
 <link rel="canonical" href="https://karthikgodugolla.github.io/notes/sql-count.html">
-<meta name="theme-color" content="#2036FF">
+<meta name="theme-color" content="#DBE8FF">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Karthik Godugolla">
 <meta property="og:title" content="Why a SQL count belongs in SQL | Karthik Godugolla">
@@ -23,43 +23,39 @@
 <link rel="stylesheet" href="../assets/portfolio/site.css">
 <script src="../assets/portfolio/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
-<body id="top">
+<body id="top" class="lilac">
 <a class="skip" href="#main">Skip to content</a>
-<div class="blue">
-<header class="bar">
-<a class="name" href="../index.html#top">Karthik Godugolla</a>
-<nav aria-label="Main"><ul><li><a href="../index.html#projects" aria-current="true">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
-</header>
-</div>
+<header class="bar"><div class="in">
+<a class="name" href="../index.html#top"><img src="../assets/portfolio/me/karthik-small.webp" width="36" height="36" alt="">Karthik Godugolla</a>
+<nav aria-label="Main"><ul><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#skills">Skills</a></li><li><a href="../index.html#projects" aria-current="true">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</div></header>
 <main id="main">
 <article>
-<div class="top blue"><div class="in">
+<div class="title"><div class="in">
 <p class="proj">A short note from Ask Boston</p>
 <h1>Don’t ask a language model to count.</h1>
 <p class="lead">The model had every row in front of it and still got the count wrong. Better search wouldn’t have fixed that.</p>
-<p class="go"><a class="btn" href="https://github.com/KARTHIKGODUGOLLA/ask-boston">View the code</a></p>
+<p class="kit">Python, SQL, DuckDB</p>
+<ul class="links"><li><a href="https://github.com/KARTHIKGODUGOLLA/ask-boston">View the code</a></li></ul>
 </div></div>
-<section class="stage blue"><div class="in duo">
-<div class="words">
-<h2>Count them</h2>
-<p>In the repository’s example, a language model that could see every row answered 10. The hand-counted answer is 9.</p>
-<p class="fine">Each square is one request, and the lit ones are at the bridge. The table is fictional and comes from a teaching exercise. It isn’t Boston 311 data.</p>
-</div>
-<div>
-<div class="rig" data-count role="group" aria-label="Count the bridge requests">
+<div class="stage in">
+<h2 class="vh">Count them</h2>
+<div class="mat"><div class="rig" data-count role="group" aria-label="Count the bridge requests">
 <div class="pad">
 <div class="cells" aria-hidden="true"><i></i><i class="on" data-b></i><i></i><i></i><i class="on" data-b></i><i class="on" data-b></i><i></i><i></i><i></i><i class="on" data-b></i><i></i><i></i><i></i><i class="on" data-b></i><i></i><i></i><i class="on" data-b></i><i></i><i></i><i></i><i class="on" data-b></i><i></i><i></i><i class="on" data-b></i><i></i><i></i><i class="on" data-b></i><i></i></div>
 <p style="margin-top:.9rem">28 made-up service requests. How many are at the bridge?</p>
 </div>
 <div class="sums"><div><p>The model said</p><p class="sum lose">10</p></div><div><p>SQL says</p><p class="sum win" data-total>9</p></div></div>
-<div class="pad js-only"><button class="key hot" type="button" data-query>Run the query</button></div>
+<div class="pad js-only"><button class="key" type="button" data-query>Run the query</button></div>
 <p class="vh" aria-live="polite" data-live></p>
+</div></div>
+<div class="after note">
+<p>In the repository’s example, a language model that could see every row answered 10. The hand-counted answer is 9.</p>
+<p>Each square is one request, and the lit ones are at the bridge. The table is fictional and comes from a teaching exercise. It isn’t Boston 311 data.</p>
 </div>
 
 </div>
-</div></section>
-
-<div class="read">
+<div class="in">
 <section class="part">
 <h2>Give it to the database</h2>
 <div class="txt">
@@ -85,15 +81,15 @@ WHERE LOWER(location) LIKE '%northern avenue bridge%'
 
 </div>
 </article>
-<a class="next blue" href="../work/maarg.html"><span>Next</span><strong class="big" style="font-size:clamp(2rem,4.6vw,4.8rem)">What can a claims agent say before it knows who you are?</strong></a>
+<div class="in"><p class="next"><span class="mute">Next</span><br><a href="../work/maarg.html">What can a claims agent say before it knows who you are?</a></p></div>
 </main>
-<footer class="foot">
-<ul>
+<footer class="foot"><div class="in">
+<ul class="links">
 <li><a href="mailto:karthik.godugolla@gmail.com">karthik.godugolla@gmail.com</a></li>
 <li><a href="https://github.com/KARTHIKGODUGOLLA">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/karthikgodugolla">LinkedIn</a></li>
 </ul>
-<a href="#top">Back to top</a>
-</footer>
+<ul class="links"><li><a href="#top">Back to top</a></li></ul>
+</div></footer>
 </body>
 </html>
